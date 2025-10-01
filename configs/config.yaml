@@ -1,0 +1,103 @@
+# Database Configuration
+database:
+  path: "data/medassist.db"
+  connection_timeout: 30
+  max_connections: 10
+
+# Vector Store Configuration
+vector_store:
+  faiss_index_path: "data/faiss_index.bin"
+  embedding_dimension: 384
+  similarity_threshold: 0.7
+
+# Embedding Model Configuration
+embedding:
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  batch_size: 32
+  max_length: 512
+
+# LLM Configuration
+llm:
+  provider: "openai"
+  model: "gpt-3.5-turbo"
+  temperature: 0.1
+  max_tokens: 1000
+  timeout: 30
+
+# LoRA Configuration
+lora:
+  enabled: false
+  model_name: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+  adapter_path: "adapters/medical_base"
+  fallback_to_openai: true
+
+# Training Configuration
+training:
+  base_model: "tinyllama"
+  use_lora: true
+  dataset_dir: "data/training"
+  adapters_dir: "adapters"
+
+# PubMed API Configuration
+pubmed:
+  base_url: "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
+  max_results: 10
+  retry_attempts: 3
+  retry_delay: 1
+
+# Workflow Configuration
+workflow:
+  max_iterations: 5
+  confidence_threshold: 0.8
+  enable_caveats: true
+
+# Caveat System Configuration
+caveats:
+  outdated_threshold_days: 365
+  contradiction_threshold: 0.3
+  min_sources_required: 2
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  file_path: "logs/medassist.log"
+  max_file_size: "10MB"
+  backup_count: 5
+
+# Retrieval Strategy Configuration
+retrieval_strategy:
+  default_sources:
+    pubmed_research: true
+    clinical_trials: false
+    drug_database: false
+    clinical_guidelines: false
+    treatment_protocols: false
+    symptom_checker: false
+  diagnosis_sources:
+    symptom_checker: true
+    clinical_guidelines: true
+  treatment_sources:
+    treatment_protocols: true
+    clinical_trials: true
+    drug_database: true
+  medication_sources:
+    drug_database: true
+    clinical_guidelines: true
+
+# Source Weights Configuration
+source_weights:
+  pubmed_research: 0.9
+  clinical_guidelines: 0.95
+  treatment_protocols: 0.9
+  clinical_trials: 0.85
+  drug_database: 0.8
+  symptom_checker: 0.7
+  vector_store: 0.6
+  diagnosis_bonus: 0.1
+  treatment_bonus: 0.1
+
+# Testing Configuration
+testing:
+  cases_dir: "data/test_cases"
+  min_pass_rate: 0.8
+  confidence_threshold: 0.7

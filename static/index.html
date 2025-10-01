@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical AI Assistant</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Medical AI Assistant</h1>
+            <p class="subtitle">Healthcare Professional Interface</p>
+        </header>
+
+        <div id="landing-page" class="page active">
+            <div class="disclaimer">
+                For educational purposes only. Always consult healthcare professionals.
+            </div>
+            <div id="options-grid" class="options-grid"></div>
+        </div>
+
+        <div id="form-page" class="page">
+            <button class="back-btn" onclick="showLandingPage()">Back to Menu</button>
+            <h2 id="form-title"></h2>
+            <form id="consultation-form" onsubmit="handleSubmit(event)">
+                <div id="form-fields"></div>
+                <button type="submit" class="submit-btn">Submit Consultation</button>
+            </form>
+        </div>
+
+        <div id="results-page" class="page">
+            <button class="back-btn" onclick="showLandingPage()">Back to Menu</button>
+            <div id="results-content"></div>
+        </div>
+
+        <div id="loading-overlay" class="loading-overlay">
+            <div class="spinner"></div>
+            <p>Processing clinical data...</p>
+        </div>
+    </div>
+
+    <script src="/static/form_config.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html> 
